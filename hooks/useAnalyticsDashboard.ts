@@ -112,7 +112,7 @@ export function useAnalyticsDashboard(): UseAnalyticsDashboardReturn {
       page: selectedPages,
       device: selectedDevices,
       eventtype: selectedEvents,
-      fromwebsite: selectedWebsites,
+      src: selectedWebsites,
       userid: selectedUserIds,
     });
   }, [year, month, day, selectedPages, selectedDevices, selectedEvents, selectedWebsites, selectedUserIds, fetchWithFilters]);
@@ -143,7 +143,7 @@ export function useAnalyticsDashboard(): UseAnalyticsDashboardReturn {
       page: [],
       device: [],
       eventtype: [],
-      fromwebsite: [],
+      src: [],
       userid: [],
     });
   }, [fetchWithFilters]);
@@ -158,7 +158,7 @@ export function useAnalyticsDashboard(): UseAnalyticsDashboardReturn {
   const uniquePages = getUniqueValues(data, 'page');
   const uniqueDevices = getUniqueValues(data, 'device');
   const uniqueEvents = getUniqueValues(data, 'eventtype');
-  const uniqueWebsites = getUniqueValues(data, 'fromwebsite');
+  const uniqueWebsites = getUniqueValues(data, 'src');
   const uniqueUserIds = getUniqueValues(data, 'userid');
 
   return {

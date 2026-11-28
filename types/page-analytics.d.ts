@@ -1,4 +1,4 @@
 type PageAnalyticsData = {
-  fromWebsite: string;
+  src: string;
   itemId?: string;
 }

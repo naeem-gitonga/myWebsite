@@ -10,7 +10,7 @@ const mockData = [
   {
     timestamp: '2026-03-10T10:00:00Z',
     page: '/home',
-    fromwebsite: 'google',
+    src: 'google',
     sessionid: 'session1',
     device: 'mobile',
     eventtype: 'view',
@@ -21,7 +21,7 @@ const mockData = [
   {
     timestamp: '2026-03-10T11:00:00Z',
     page: '/blog',
-    fromwebsite: 'direct',
+    src: 'direct',
     sessionid: 'session2',
     device: 'desktop',
     eventtype: 'click',

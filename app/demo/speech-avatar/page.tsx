@@ -41,10 +41,10 @@ export function generateMetadata(): Metadata {
 
 export default async function Demo(params: Params): Promise<React.JSX.Element> {
   const searchParams = await params.searchParams;
-  const from = searchParams?.fromWebsite ?? 'direct';
+  const from = searchParams?.src ?? searchParams?.fromWebsite ?? 'direct';
   return (
     <>
-      <AnalyticsTracker fromWebsite={from} />
+      <AnalyticsTracker src={from} />
       <div style={{ padding: '10px' }}>
         <PageHeader headerName="demo" hideLinks={false} />
         <SpeechAvatar />

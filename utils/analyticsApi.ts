@@ -11,7 +11,7 @@ export interface AnalyticsFilters {
   page?: string[];
   device?: string[];
   eventtype?: string[];
-  fromwebsite?: string[];
+  src?: string[];
   userid?: string[];
   fromDate?: string;
   toDate?: string;
@@ -30,7 +30,7 @@ function buildQueryParams(filters: AnalyticsFilters): URLSearchParams {
   filters.page?.forEach((p) => params.append('page', p));
   filters.device?.forEach((d) => params.append('device', d));
   filters.eventtype?.forEach((e) => params.append('eventtype', e));
-  filters.fromwebsite?.forEach((w) => params.append('fromwebsite', w));
+  filters.src?.forEach((w) => params.append('src', w));
   filters.userid?.forEach((u) => params.append('userid', u));
 
   if (filters.fromDate) params.append('fromDate', filters.fromDate);

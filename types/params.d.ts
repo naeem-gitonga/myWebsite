@@ -1,3 +1,3 @@
 type Params = {
-  searchParams?: Promise<{ url?: string; where?: string; fromWebsite?: string; item_id?: string; subscribed?: string }>;
+  searchParams?: Promise<{ url?: string; where?: string; src?: string; fromWebsite?: string; item_id?: string; subscribed?: string }>;
 };

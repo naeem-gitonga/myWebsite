@@ -4,7 +4,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const { searchParams } = new URL(request.url);
   const token = searchParams.get('token');
   const email = searchParams.get('email');
-  const fromWebsite = searchParams.get('fromWebsite');
+  const src = searchParams.get('src') ?? searchParams.get('fromWebsite');
   const subscriberApiUrl = process.env.NEXT_PUBLIC_SUBSCRIBER_API_URL;
   const origin = new URL(request.url).origin;
 
@@ -20,7 +20,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     if (data.confirmed) {
       const redirectUrl = new URL('/articles', origin);
       redirectUrl.searchParams.set('subscribed', 'true');
-      if (fromWebsite) redirectUrl.searchParams.set('fromWebsite', fromWebsite);
+      if (src) redirectUrl.searchParams.set('src', src);
       return NextResponse.redirect(redirectUrl);
     }
   } catch {

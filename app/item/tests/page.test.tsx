@@ -14,9 +14,9 @@ jest.mock('@/components/Footer/Footer', () => ({
 
 jest.mock('@/components/Analytics/AnalyticsTracker', () => ({
   __esModule: true,
-  default: ({ fromWebsite, itemId }: { fromWebsite: string; itemId?: string }) => (
+  default: ({ src, itemId }: { src: string; itemId?: string }) => (
     <div data-testid="analytics">
-      {fromWebsite}:{itemId ?? 'none'}
+      {src}:{itemId ?? 'none'}
     </div>
   ),
 }));
@@ -34,14 +34,14 @@ jest.mock('@/utils/products', () => ({
 describe('item page', () => {
   it('renders item view and analytics', async () => {
     const element = await Item({
-      searchParams: Promise.resolve({ fromWebsite: 'ref', item_id: '1' }),
+      searchParams: Promise.resolve({ src: 'ref', item_id: '1' }),
     } as any);
     const { getByTestId } = render(element);
     expect(getByTestId('analytics')).toHaveTextContent('ref:1');
     expect(getByTestId('item-view')).toBeInTheDocument();
   });
 
-  it('defaults fromWebsite to direct', async () => {
+  it('defaults src to direct', async () => {
     const element = await Item({
       searchParams: Promise.resolve({ item_id: '1' }),
     } as any);

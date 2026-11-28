@@ -7,7 +7,7 @@ export type AnalyticsRow = {
   page: string;
   userid: string;
   ip?: string;
-  fromwebsite: string;
+  src: string;
   sessionid: string;
   device: string;
   eventtype: string;
@@ -98,7 +98,7 @@ export function buildSourceData(data: AnalyticsRow[]): ChartData[] {
   const sourceMap = new Map<string, number>();
 
   data.forEach((row) => {
-    const source = row.fromwebsite || 'unknown';
+    const source = row.src || 'unknown';
     sourceMap.set(source, (sourceMap.get(source) || 0) + parseInt(row.views || '0'));
   });
 

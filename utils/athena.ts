@@ -9,7 +9,7 @@ export type AnalyticsFilters = {
   page?: string[];
   device?: string[];
   eventtype?: string[];
-  fromwebsite?: string[];
+  src?: string[];
   userid?: string[];
   year?: number;
   month?: number;
@@ -19,7 +19,7 @@ export type AnalyticsFilters = {
 export type AnalyticsRow = {
   timestamp: string;
   page: string;
-  fromwebsite: string;
+  src: string;
   sessionid: string;
   userid: string;
   device: string;
@@ -94,11 +94,11 @@ export function buildWhereClause(filters: AnalyticsFilters): string {
     conditions.push(`eventtype IN (${events})`);
   }
 
-  if (filters.fromwebsite && filters.fromwebsite.length > 0) {
-    const websites = filters.fromwebsite
+  if (filters.src && filters.src.length > 0) {
+    const websites = filters.src
       .map((w) => `'${sanitizeForSql(w)}'`)
       .join(', ');
-    conditions.push(`fromwebsite IN (${websites})`);
+    conditions.push(`COALESCE(src, fromwebsite) IN (${websites})`);
   }
 
   if (filters.userid && filters.userid.length > 0) {
@@ -246,7 +246,7 @@ export async function runAthenaQuery(sql: string): Promise<AnalyticsRow[]> {
             timestamp: resultData[0]?.VarCharValue || '',
             page: resultData[1]?.VarCharValue || '',
             userid: resultData[2]?.VarCharValue || '',
-            fromwebsite: resultData[3]?.VarCharValue || '',
+            src: resultData[3]?.VarCharValue || '',
             sessionid: resultData[4]?.VarCharValue || '',
             device: resultData[5]?.VarCharValue || '',
             eventtype: resultData[6]?.VarCharValue || '',

@@ -66,7 +66,7 @@ jest.mock('../../../hooks/useInfoLog', () => ({
 
 describe('HomePageClient', () => {
   it('renders home page client with all components', () => {
-    mockUseSearchParams.mockReturnValue(new URLSearchParams('fromWebsite=ref'));
+    mockUseSearchParams.mockReturnValue(new URLSearchParams('src=ref'));
     (window as any).particlesJS = jest.fn();
 
     render(<HomePageClient />);

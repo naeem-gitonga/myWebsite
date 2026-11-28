@@ -18,7 +18,7 @@ import AnalyticsTracker from '@/components/Analytics/AnalyticsTracker';
 
 export default function HomePageClient() {
   const searchParams = useSearchParams();
-  const from = searchParams?.get('fromWebsite') ?? 'direct';
+  const from = searchParams?.get('src') ?? searchParams?.get('fromWebsite') ?? 'direct';
 
   useInfoLog();
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function HomePageClient() {
 
   return (
     <div className={styles.root}>
-      <AnalyticsTracker fromWebsite={from} />
+      <AnalyticsTracker src={from} />
       {/* <!-- Global site tag (gtag.js) - Google Analytics --> */}
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-00FHGBS0KW"

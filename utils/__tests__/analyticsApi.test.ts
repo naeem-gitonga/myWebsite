@@ -13,7 +13,7 @@ describe('analyticsApi', () => {
         {
           timestamp: '2026-03-10T10:00:00Z',
           page: '/home',
-          fromwebsite: 'google',
+          src: 'google',
           sessionid: 'session1',
           device: 'mobile',
           eventtype: 'view',
@@ -35,7 +35,7 @@ describe('analyticsApi', () => {
         page: ['/home'],
         device: ['mobile'],
         eventtype: ['view'],
-        fromwebsite: ['google'],
+        src: ['google'],
       };
 
       const result = await fetchAnalyticsData(filters);
@@ -52,7 +52,7 @@ describe('analyticsApi', () => {
       expect(callUrl).toContain('page=%2Fhome');
       expect(callUrl).toContain('device=mobile');
       expect(callUrl).toContain('eventtype=view');
-      expect(callUrl).toContain('fromwebsite=google');
+      expect(callUrl).toContain('src=google');
     });
 
     it('should fetch data with minimal filters', async () => {
