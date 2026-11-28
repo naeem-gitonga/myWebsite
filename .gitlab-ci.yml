@@ -63,7 +63,7 @@ publish:
       changes: *front_end_changes
     - when: never
   script:
-    - npm install @semantic-release/gitlab @semantic-release/commit-analyzer @semantic-release/release-notes-generator conventional-changelog-conventionalcommits
+    - npm install @semantic-release/gitlab @semantic-release/commit-analyzer @semantic-release/release-notes-generator conventional-changelog-conventionalcommits@9
     - GITLAB_TOKEN=$PROJECT_RELEASE_TOKEN npx semantic-release@25
 
 deploy_frontend_production:
