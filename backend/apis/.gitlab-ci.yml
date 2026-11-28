@@ -8,8 +8,8 @@ stages:
 
 .common_setup: &common_setup
   - cd backend/cdk
-  - npm i
-  - npm i -g aws-cdk typescript ts-node serverless dotenv
+  - npm ci --include=dev
+  - npm i -g serverless
 
 .common_install: &common_install
   - cd backend/apis
@@ -117,7 +117,7 @@ deploy_staging_backend:
       for var in "${variables[@]}"; do
         echo "$var" >> "$env_file"
       done
-    - cdk deploy --require-approval=never --role-arn ${INFRASTRUCTURE_ROLE_ARN}
+    - npx cdk deploy --require-approval=never --role-arn ${INFRASTRUCTURE_ROLE_ARN}
 
 update_lambda_runtime:
   rules:
@@ -193,7 +193,6 @@ deploy_production_backend:
     - !reference [.install_aws, script]
     - *common_setup
     - !reference [.assume_role, script]
-    - npm i && npm i -g serverless
     - |
       variables=(
         "ACCESS_KEY_ID=${ACCESS_KEY_ID}"
@@ -210,4 +209,4 @@ deploy_production_backend:
       for var in "${variables[@]}"; do
         echo "$var" >> "$env_file"
       done
-    - cdk deploy --require-approval=never --role-arn ${INFRASTRUCTURE_ROLE_ARN}
+    - npx cdk deploy --require-approval=never --role-arn ${INFRASTRUCTURE_ROLE_ARN}
