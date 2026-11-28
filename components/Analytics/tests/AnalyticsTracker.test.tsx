@@ -4,7 +4,7 @@ import AnalyticsTracker, { getStagingTag } from '../AnalyticsTracker';
 // Mock the analytics utility
 const mockInitializeAnalytics = jest.fn((_props: unknown) => jest.fn());
 jest.mock('@/utils/analytics', () => ({
-  initializeAnalytics: (props: { fromWebsite: string; itemId?: string }) =>
+  initializeAnalytics: (props: { src: string; itemId?: string }) =>
     mockInitializeAnalytics(props),
 }));
 
@@ -19,19 +19,19 @@ describe('AnalyticsTracker', () => {
   });
 
   it('renders nothing (returns null)', () => {
-    const { container } = render(<AnalyticsTracker fromWebsite="test" />);
+    const { container } = render(<AnalyticsTracker src="test" />);
     expect(container.firstChild).toBeNull();
   });
 
-  it('calls initializeAnalytics with fromWebsite prop', () => {
-    render(<AnalyticsTracker fromWebsite="linkedin" />);
+  it('calls initializeAnalytics with src prop', () => {
+    render(<AnalyticsTracker src="linkedin" />);
     expect(mockInitializeAnalytics).toHaveBeenCalledWith(
-      expect.objectContaining({ fromWebsite: 'linkedin' })
+      expect.objectContaining({ src: 'linkedin' })
     );
   });
 
   it('calls initializeAnalytics with itemId when provided', () => {
-    render(<AnalyticsTracker fromWebsite="direct" itemId="item-123" />);
+    render(<AnalyticsTracker src="direct" itemId="item-123" />);
     expect(mockInitializeAnalytics).toHaveBeenCalledWith(
       expect.objectContaining({ itemId: 'item-123' })
     );
@@ -42,16 +42,16 @@ describe('AnalyticsTracker', () => {
       value: { hostname: 'localhost' },
       writable: true,
     });
-    render(<AnalyticsTracker fromWebsite="test" />);
+    render(<AnalyticsTracker src="test" />);
     expect(mockInitializeAnalytics).toHaveBeenCalledWith(
-      expect.objectContaining({ fromWebsite: 'test|analytics-staging' })
+      expect.objectContaining({ src: 'test|analytics-staging' })
     );
   });
 
-  it('normalizes empty fromWebsite to "direct"', () => {
-    render(<AnalyticsTracker fromWebsite="" />);
+  it('normalizes empty src to "direct"', () => {
+    render(<AnalyticsTracker src="" />);
     expect(mockInitializeAnalytics).toHaveBeenCalledWith(
-      expect.objectContaining({ fromWebsite: 'direct' })
+      expect.objectContaining({ src: 'direct' })
     );
   });
 
@@ -60,9 +60,9 @@ describe('AnalyticsTracker', () => {
       value: { hostname: 'example.com' },
       writable: true,
     });
-    render(<AnalyticsTracker fromWebsite="referral" />);
+    render(<AnalyticsTracker src="referral" />);
     expect(mockInitializeAnalytics).toHaveBeenCalledWith(
-      expect.objectContaining({ fromWebsite: 'referral' })
+      expect.objectContaining({ src: 'referral' })
     );
   });
 

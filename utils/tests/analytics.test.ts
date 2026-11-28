@@ -1,7 +1,7 @@
 import * as analytics from '@/utils/analytics';
 import { resetEnvConfig, setEnvConfigForTests } from '@/utils/envConfig';
 
-const props: PageAnalyticsData = { fromWebsite: 'test-site', itemId: '123' };
+const props: PageAnalyticsData = { src: 'test-site', itemId: '123' };
 
 describe('analytics', () => {
   const originalFetch = global.fetch;

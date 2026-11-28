@@ -70,12 +70,12 @@ describe('athena utilities', () => {
       expect(result).toContain("eventtype IN ('view', 'click')");
     });
 
-    it('builds fromwebsite filter', () => {
+    it('builds src filter', () => {
       const filters: AnalyticsFilters = {
-        fromwebsite: ['google', 'direct'],
+        src: ['google', 'direct'],
       };
       const result = buildWhereClause(filters);
-      expect(result).toContain("fromwebsite IN ('google', 'direct')");
+      expect(result).toContain("COALESCE(src, fromwebsite) IN ('google', 'direct')");
     });
 
     it('combines multiple filters with AND', () => {

@@ -14,22 +14,22 @@ jest.mock('@/components/Footer/Footer', () => ({
 
 jest.mock('@/components/Analytics/AnalyticsTracker', () => ({
   __esModule: true,
-  default: ({ fromWebsite }: { fromWebsite: string }) => (
-    <div data-testid="analytics">{fromWebsite}</div>
+  default: ({ src }: { src: string }) => (
+    <div data-testid="analytics">{src}</div>
   ),
 }));
 
 describe('shop page', () => {
   it('renders shop view and analytics', async () => {
     const element = await Shop({
-      searchParams: Promise.resolve({ fromWebsite: 'ref' }),
+      searchParams: Promise.resolve({ src: 'ref' }),
     } as any);
     const { getByTestId } = render(element);
     expect(getByTestId('analytics')).toHaveTextContent('ref');
     expect(getByTestId('shop-view')).toBeInTheDocument();
   });
 
-  it('defaults fromWebsite to direct', async () => {
+  it('defaults src to direct', async () => {
     const element = await Shop({
       searchParams: Promise.resolve({}),
     } as any);

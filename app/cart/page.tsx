@@ -14,10 +14,10 @@ export function generateMetadata(): Metadata {
 
 export default async function Cart(params: Params): Promise<React.JSX.Element> {
   const searchParams = await params.searchParams;
-  const from = searchParams?.fromWebsite ?? "direct";
+  const from = searchParams?.src ?? searchParams?.fromWebsite ?? "direct";
   return (
     <>
-      <AnalyticsTracker fromWebsite={from} />
+      <AnalyticsTracker src={from} />
       <CartVeiw />
       <Footer />
     </>

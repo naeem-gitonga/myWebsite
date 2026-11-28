@@ -16,13 +16,13 @@ export default async function InterstitialPage(params: Params) {
   const searchParams = await params.searchParams;
   const url = searchParams?.url ?? "";
   const siteName = searchParams?.where ?? "the destination";
-  const from = searchParams?.fromWebsite ?? "direct";
+  const from = searchParams?.src ?? searchParams?.fromWebsite ?? "direct";
 
   const isSafe = typeof url === "string" && /^(https?:)\/\//i.test(url);
 
   return (
     <div className={styles.page}>
-      <AnalyticsTracker fromWebsite={from} />
+      <AnalyticsTracker src={from} />
       <div id="particles-js" className={styles.hide} />
       <div className={styles.container}>
         <LoadingDots outerClassName={styles.loaderWrapper} />

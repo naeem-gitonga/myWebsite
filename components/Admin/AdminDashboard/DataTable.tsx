@@ -12,11 +12,11 @@ type Props = {
   onSort?: (key: string) => void;
 };
 
-const DEFAULT_COLUMNS = ['timestamp', 'page', 'fromwebsite', 'sessionid', 'userid', 'device', 'eventtype', 'ip', 'views'];
+const DEFAULT_COLUMNS = ['timestamp', 'page', 'src', 'sessionid', 'userid', 'device', 'eventtype', 'ip', 'views'];
 const DEFAULT_WIDTHS: Record<string, number> = {
   timestamp: 160,
   page: 140,
-  fromwebsite: 120,
+  src: 120,
   sessionid: 100,
   userid: 120,
   device: 140,
@@ -161,7 +161,7 @@ export function DataTable({ data, sortKey: initialSortKey = 'views', sortOrder: 
                   }}
                 >
                   <div className={styles.headerContent}>
-                    {key === 'fromwebsite' ? 'Traffic Source' : key}{' '}
+                    {key === 'src' ? 'Traffic Source' : key}{' '}
                     {sortKey === key && (
                       <span className={styles.sortIcon}>{sortOrder === 'asc' ? '↑' : '↓'}</span>
                     )}

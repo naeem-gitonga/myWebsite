@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
       page: searchParams.getAll('page'),
       device: searchParams.getAll('device'),
       eventtype: searchParams.getAll('eventtype'),
-      fromwebsite: searchParams.getAll('fromwebsite'),
+      src: searchParams.getAll('src'),
       userid: searchParams.getAll('userid'),
       year: searchParams.get('year') ? parseInt(searchParams.get('year') || '0') : undefined,
       month: searchParams.get('month') ? parseInt(searchParams.get('month') || '0') : undefined,
@@ -18,11 +18,11 @@ export async function GET(request: NextRequest) {
 
     const isStaging = process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_STAGE === 'staging';
     const devFilter = isStaging
-      ? "AND fromwebsite LIKE '%analytics-staging%'"
-      : "AND fromwebsite NOT LIKE '%analytics-staging%'";
+      ? "AND COALESCE(src, fromwebsite) LIKE '%analytics-staging%'"
+      : "AND COALESCE(src, fromwebsite) NOT LIKE '%analytics-staging%'";
 
     const sql = `
-      SELECT timestamp, page, userid, fromwebsite, sessionid, device, eventtype, ip,
+      SELECT timestamp, page, userid, COALESCE(src, fromwebsite) AS src, sessionid, device, eventtype, ip,
         1 as views,
         1 as unique_visitors,
         1 as unique_ips

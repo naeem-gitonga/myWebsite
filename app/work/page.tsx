@@ -14,10 +14,10 @@ export const metadata: Metadata = {
 
 export default async function Work(params: Params): Promise<React.JSX.Element> {
   const searchParams = await params.searchParams;
-  const from = searchParams?.fromWebsite ?? "direct";
+  const from = searchParams?.src ?? searchParams?.fromWebsite ?? "direct";
   return (
     <div className={styles.pageLayout}>
-      <AnalyticsTracker fromWebsite={from} />
+      <AnalyticsTracker src={from} />
       <MyWork />
       <Footer />
     </div>

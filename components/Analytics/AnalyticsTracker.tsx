@@ -22,7 +22,7 @@ import { initializeAnalytics } from '@/utils/analytics';
  * ```
  */
 type Props = {
-  fromWebsite: string;
+  src: string;
   itemId?: string;
 };
 
@@ -35,7 +35,7 @@ export function getStagingTag(): string | undefined {
   return STAGING_HOSTS.includes(hostname) ? STAGING_TAG : undefined;
 }
 
-function normalizeFromWebsite(value: string, stagingTag?: string): string {
+function normalizeSrc(value: string, stagingTag?: string): string {
   const baseValue = value?.trim() || 'direct';
   return stagingTag ? `${baseValue}|${stagingTag}` : baseValue;
 }
@@ -44,11 +44,11 @@ export default function AnalyticsTracker(props: Props) {
   useEffect(() => {
     const stagingTag = getStagingTag();
     const cleanup = initializeAnalytics({
-      fromWebsite: normalizeFromWebsite(props.fromWebsite, stagingTag),
+      src: normalizeSrc(props.src, stagingTag),
       itemId: props.itemId,
     });
     return cleanup;
-  }, [props.fromWebsite, props.itemId]);
+  }, [props.src, props.itemId]);
 
   return null;
 }

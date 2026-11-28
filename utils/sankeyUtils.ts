@@ -23,7 +23,7 @@ export type SankeyData = {
  * Build Sankey data showing: Source → Page → Event
  */
 export function buildSankeyData(data: AnalyticsRow[]): SankeyData {
-  const sankeySources = Array.from(new Set(data.map((r) => r.fromwebsite)));
+  const sankeySources = Array.from(new Set(data.map((r) => r.src)));
   const sankeyPages = Array.from(new Set(data.map((r) => r.page)));
   const sankeyEvents = Array.from(new Set(data.map((r) => r.eventtype)));
 
@@ -38,7 +38,7 @@ export function buildSankeyData(data: AnalyticsRow[]): SankeyData {
 
   // Count flows
   data.forEach((row) => {
-    const sourceNode = `Source: ${row.fromwebsite}`;
+    const sourceNode = `Source: ${row.src}`;
     const pageNode = `Page: ${row.page}`;
     const eventNode = `Event: ${row.eventtype}`;
 

@@ -9,8 +9,8 @@ jest.mock('@/components/LoadingDots/LoadingDots', () => ({
 
 jest.mock('@/components/Analytics/AnalyticsTracker', () => ({
   __esModule: true,
-  default: ({ fromWebsite }: { fromWebsite: string }) => (
-    <div data-testid="analytics">{fromWebsite}</div>
+  default: ({ src }: { src: string }) => (
+    <div data-testid="analytics">{src}</div>
   ),
 }));
 
@@ -22,7 +22,7 @@ jest.mock('../Redirector', () => ({
 describe('interstitial page', () => {
   it('renders with safe url', async () => {
     const element = await InterstitialPage({
-      searchParams: Promise.resolve({ url: 'https://example.com', where: 'Example', fromWebsite: 'ref' }),
+      searchParams: Promise.resolve({ url: 'https://example.com', where: 'Example', src: 'ref' }),
     } as any);
     render(element);
     expect(screen.getByTestId('analytics')).toHaveTextContent('ref');
